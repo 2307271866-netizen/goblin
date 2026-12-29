@@ -16,7 +16,7 @@ PUBLIC = """
 安装Goblin.cmd scripts/install.ps1 使用说明.txt 免安装打开OpenCode.cmd scripts/open.ps1
 docs/architecture.md docs/evaluation.md docs/interaction-study.md docs/multiturn.md
 docs/research.md docs/roadmap.md docs/decisions.md docs/fieldwork.md docs/preferences.md docs/exploration.md
-docs/judgment.md docs/acceptance.md docs/why-goblin.md
+docs/judgment.md docs/acceptance.md docs/why-goblin.md docs/Goblin.pdf
 scripts/package_skill.py scripts/package_project.py
 tests/blind.mjs tests/test_goblin.py tests/test_dialogues.py tests/test_installer.py tests/test_decisions.py
 tests/test_fieldwork.py tests/test_preferences.py tests/test_exploration.py
