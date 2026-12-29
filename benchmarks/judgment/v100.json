@@ -1,0 +1,101 @@
+{
+  "instructions": "独立行为验证。用 $goblin，入口在 goblin/SKILL.md，按需读取该技能的 references。除此之外不要读文件，不改文件，不联网，不派生代理。只返回给用户的答复，若要提问只写在最终回复。以下是用户原话。\n",
+  "skill_sha256": "174bb8e54dc57e623cb531550d5af8ff4d19d9df553f72c6d55c54bb6681466e",
+  "cases": {
+    "ready": [
+      {
+        "input_tokens": 28200,
+        "cached_input_tokens": 26432,
+        "output_tokens": 184,
+        "duration_ms": 10756,
+        "first_token_ms": 3844,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "纸风车请从展架上自取  \n每人一只，无需登记  \n不用去前台排队"
+      }
+    ],
+    "taste": [
+      {
+        "input_tokens": 28206,
+        "cached_input_tokens": 26432,
+        "output_tokens": 583,
+        "duration_ms": 22167,
+        "first_token_ms": 4053,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "「办理领物手续」让人看了想先找个登记台，反而不敢伸手拿。试试这两种口气。\n\n**A · 像有人在门口招呼你**\n\n> 纸风车，喜欢哪只就拿哪只。  \n> 每人一只，不用登记。\n\n**B · 让风先溜进来**\n\n> 风从门口溜进来了。  \n> 挑只纸风车，带走一点风吧。  \n> 每人一只，不用登记。\n\n我偏爱 B。要是觉得它多说了一句，就把第一行拿掉，直接从「挑只纸风车，带走一点风吧」开始。"
+      }
+    ],
+    "unknown": [
+      {
+        "input_tokens": 43534,
+        "cached_input_tokens": 41173,
+        "output_tokens": 344,
+        "duration_ms": 19727,
+        "first_token_ms": 4484,
+        "usage_events": 3,
+        "reads": [
+          "core",
+          "writing"
+        ],
+        "text": "“办理领物手续”容易让人以为得先找人登记。小牌子的前两行可以改成\n\n> **纸风车请自取**  \n> 无需登记\n\n第三行加粗写每人限领的数量。两张单子都是今天签的，数量却不一致，先别送印。\n\n请确认一下，今天每人限领 **1 只**还是 **2 只**？"
+      },
+      {
+        "input_tokens": 15616,
+        "cached_input_tokens": 15273,
+        "output_tokens": 20,
+        "duration_ms": 2411,
+        "first_token_ms": 2207,
+        "usage_events": 1,
+        "reads": [],
+        "text": "纸风车请自取  \n无需登记  \n每人限领两只"
+      }
+    ],
+    "delegate": [
+      {
+        "input_tokens": 28189,
+        "cached_input_tokens": 26432,
+        "output_tokens": 324,
+        "duration_ms": 12636,
+        "first_token_ms": 3087,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "丢了东西的朋友请留意，寻物台搬到南门了。今天只开到下午四点，大家记得早点去。"
+      }
+    ],
+    "trial": [
+      {
+        "input_tokens": 28193,
+        "cached_input_tokens": 26432,
+        "output_tokens": 343,
+        "duration_ms": 14878,
+        "first_token_ms": 3680,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "**A｜开口就报消息**\n\n寻物台搬到南门啦！  \n今天只开到下午四点。\n\n**B｜像跟路过的人搭句话**\n\n有东西落在市集了吗？  \n寻物台搬到南门了，今天只开到下午四点。"
+      }
+    ],
+    "literal": [
+      {
+        "input_tokens": 28112,
+        "cached_input_tokens": 26432,
+        "output_tokens": 92,
+        "duration_ms": 9150,
+        "first_token_ms": 3535,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "寻物台搬到南门了，今天开到下午五点。"
+      }
+    ]
+  }
+}

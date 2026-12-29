@@ -1,0 +1,5 @@
+{
+  "workers": 4,
+  "confirm": ["ready", "same_name", "unreadable"],
+  "heading": "本次素材整理任务已经运行完毕，正常归档的文件共计 $done 份，需要您进一步确认处理的文件共计 $pending 份。"
+}

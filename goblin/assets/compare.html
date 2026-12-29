@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-b8hEAhMhdwreJdL+5mwKxbYoYR2nPhnVA89OvBVunGU='; base-uri 'none'; form-action 'none'">
+<title>拼一稿 · Goblin</title>
+<!-- 可把下一行的 null 换成一组 JSON 数据。写入前把字符串里的小于号转成 JSON 转义形式。 -->
+<script type="application/json" id="material">null</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b302a;--muted:#536760;--line:#d4ddd5;--paper:#f6f7f2;--green:#125747;--light:#d3f597;--red:#933b27;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-size:15px}
+body,h1,h2,h3,p,fieldset{margin:0}
+button,textarea,input,select{font:inherit;color:inherit}
+button{cursor:pointer;padding:9px 14px;border:1px solid var(--line);background:white;border-radius:9px;font-size:14px;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:hover:not(:disabled){border-color:var(--green);box-shadow:0 1px 5px #1b302a17}
+button:focus-visible,textarea:focus,input:focus,select:focus{outline:3px solid #227869;outline-offset:3px}
+[hidden]{display:none!important}
+header{border-bottom:1px solid var(--line)}
+nav,main{max-width:1216px;margin:0 auto;padding:0 32px}
+nav,.row,.actions,.stamp{display:flex;align-items:center;gap:10px}
+nav{height:72px}
+.logo{font:bold 22px Georgia,serif;letter-spacing:-.6px}
+.tool{padding-left:14px;margin-left:4px;border-left:1px solid #b4c3b9;font-weight:bold}
+.spacer{flex:1}
+.quiet{background:transparent;border-color:transparent;padding:7px 9px}
+main{padding-top:32px;padding-bottom:40px}
+h1{font-size:clamp(26px,3vw,36px);margin-bottom:8px;letter-spacing:-1px}
+h2{font-size:19px}
+p,small{line-height:1.65}
+p,small,.quiet{color:var(--muted)}
+.grid{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.63fr) minmax(344px,1fr);gap:28px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:22px;background:#fff;padding:22px;min-width:0}
+#topic{font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+#versions{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:13px;margin:18px 0 20px}
+.version{padding:0 0 9px;background:#f5f7f4;border-radius:12px;overflow:hidden;text-align:left;display:flex;flex-direction:column;gap:10px;font-weight:400;line-height:1.65}
+.version .row{padding:0 10px;width:100%;font-size:13px;margin-top:auto}
+.version b{font-weight:bold;font-size:15px}
+.textcard{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f5f7f4}
+.textcard button{padding:12px;text-align:left;background:transparent;font-weight:400;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.textcard button:first-child,.textcard .row{font-weight:700}
+.textcard button:hover{background:#e2eddd}
+.textcard button:focus-visible{outline-offset:-3px}
+.textcard button:last-child{margin-top:auto;width:100%;font-size:13px;border-bottom:0}
+.textcard button[aria-pressed=true]{background:var(--green);color:white}
+.version[aria-pressed=true]{border-color:var(--green);background:var(--green);color:white}
+.art{width:100%;display:block;flex-shrink:0}
+#controls{display:grid;gap:10px}
+.choice{display:grid;grid-template-columns:minmax(60px,1.05fr) repeat(var(--n),1fr) 1.15fr;gap:8px;align-items:center}
+.choice b{font-size:14px;overflow-wrap:anywhere}
+.choice button{font-size:14px;padding:10px 2px;background:#f5f7f4;border:1px solid transparent}
+.choice button[aria-pressed=true]{color:#fff;background:var(--green)}
+.choice .no{color:var(--muted);background:white;border:1px solid var(--line);font-weight:400;font-size:13px}
+.choice .no[aria-pressed=true]{color:var(--red);background:#fdefe8;border-color:#d39282}
+.choice button i{display:inline-block;vertical-align:middle;width:16px;height:16px;border-radius:50%;margin-right:6px;border:1px solid #1c38272b}
+.more{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap;gap:4px}
+#reject{color:var(--red)}
+.preview{background:#e7ede5;border-color:#d5e0d6}
+.stamp{font-size:12px;color:var(--green);font-weight:bold;background:#fff;border:1px solid #d0decf;border-radius:24px;padding:5px 12px}
+#preview{display:grid;place-items:center;margin:17px 0;min-width:0}
+#preview .art{max-width:258px;box-shadow:0 12px 24px -10px #102a2245;border-radius:4px}
+#preview .empty{padding:42px 18px;background:#ffffff9c;border:1px dashed #aabfaf;border-radius:10px;line-height:1.7;text-align:center;width:100%}
+#hint{font-size:13px;margin-bottom:14px}
+#feedback{padding:12px 14px;font-size:14px;line-height:1.65;min-height:72px;background:#ffffffc9;border-radius:12px;overflow-wrap:anywhere;white-space:pre-wrap;user-select:text}
+.actions{margin-top:12px;flex-wrap:wrap}
+.actions button{flex:1;padding:12px 7px}
+.primary{color:white;background:var(--green);border-color:var(--green)}
+.primary:hover:not(:disabled){background:#0b493b}
+#status{margin-top:6px;font-size:13px;color:var(--green)}
+#status:empty{display:none}
+#note{margin-top:10px;width:100%;resize:vertical;min-height:42px;font-size:14px}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;display:grid;line-height:1.7;padding:10px 13px;align-content:start}
+.words span{padding:10px 0}
+.words span+span{border-top:1px solid #a7bcb260}
+.words span:first-child{font-weight:700}
+.words .pending{color:var(--muted);font-weight:normal}
+#preview .words{background:white;border-radius:12px;padding:14px 18px}
+dialog{max-width:min(790px,94%);border:0;border-radius:18px;padding:24px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0f241ca6}
+dialog p{font-size:14px;margin:8px 0 15px}
+input,textarea,select{border-radius:8px;min-width:0;background:white;border:1px solid #c9d4cb;padding:9px;max-width:100%;line-height:1.5}
+textarea{resize:vertical}
+#subject{flex:1}
+fieldset{padding:10px 0;border:0;border-top:1px solid var(--line);min-width:0}
+#fields{margin:16px 0 0}
+.options{display:grid;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr));margin-top:8px}
+.options textarea{width:100%;font-size:14px}
+.options label{font-size:13px;font-weight:bold;color:var(--muted)}
+#warning{color:var(--red)}
+footer{font-size:12px;color:var(--muted);padding-top:14px;line-height:1.6}
+@media(max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:18px}
+ main,nav{padding-left:18px;padding-right:18px}
+ main{max-width:710px;padding-top:22px}
+ .panel{padding:16px}
+ #preview .art{max-width:230px}
+}
+@media(max-width:560px){
+ nav{height:60px;gap:6px}
+ nav,main{padding-left:10px;padding-right:10px}
+ .tool{padding-left:8px;font-size:14px}
+ .logo{font-size:19px}
+ nav button{font-size:13px;padding:8px}
+ .panel{padding:12px;border-radius:15px}
+ #versions{gap:6px;margin:12px 0 16px}
+ .version .row{padding:0 5px;font-size:11px;gap:3px}
+ .version{border-radius:8px;gap:6px;padding-bottom:5px}
+ .choice{gap:4px;grid-template-columns:58px repeat(var(--n),1fr) minmax(60px,1.1fr)}
+ .choice button i{width:12px;height:12px;margin-right:3px}
+ .choice b,.choice .no,.more button{font-size:13px}
+ .more{margin-top:12px;padding-top:10px}
+ .more button{padding-left:6px;padding-right:6px}
+ .textmode #versions,.options{grid-template-columns:1fr}
+ .words{padding:4px 10px}
+ .words span{padding:6px 0}
+ .options textarea{min-height:54px}
+ dialog{padding:14px}
+ .row.wrap{flex-wrap:wrap}
+ #subject{min-width:150px}
+ .row.settings{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .settings select{justify-self:start}
+ nav #poster{font-size:12px;padding:5px}
+ .textmode nav .tool{display:none}
+}
+</style>
+</head>
+<body>
+<header><nav aria-label="拼稿工具">
+<svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#125747"/><path fill="#d3f597" d="M5 10l10 4q5-3 10 0l10-4-4 12q-3 10-11 10T9 22Z"/><path d="M13 19l4 2m6 0 4-2" stroke="#125747" stroke-width="3" stroke-linecap="round"/><path d="M18 26h4" stroke="#125747" stroke-width="1.7" stroke-linecap="round"/></svg>
+<span class="logo">Goblin</span><span class="tool">拼一稿</span><span class="spacer"></span>
+<button id="poster" class="quiet" hidden>看海报</button><button id="custom">换成我的文字</button>
+</nav></header>
+<main>
+<h1>把喜欢的部分拼在一起</h1>
+<p id="guide"></p>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2 id="topic"></h2></div>
+<div id="versions"></div>
+<div id="controls"></div>
+<div class="row more">
+<button class="quiet" id="reject">都不合适</button><span class="spacer"></span>
+<button class="quiet" id="undo">↶ 撤销</button><button class="quiet" id="reset">清空选择</button>
+</div>
+</section>
+<section class="panel preview" aria-labelledby="rightTitle">
+<div class="row"><h2 id="rightTitle">组合预览</h2><span class="spacer"></span><span id="progress" class="stamp" aria-live="polite"></span></div>
+<div id="preview"></div><p id="hint"></p>
+<div id="feedback" tabindex="0" aria-label="可复制给助手的反馈"></div>
+<textarea id="note" placeholder="想补一句？比如「还想安静一点」" aria-label="补充说明" rows="1" maxlength="1500" autocomplete="off"></textarea>
+<div class="actions"><button id="copy" class="primary">复制反馈</button><button id="output" disabled>保存海报</button></div>
+<p id="status" role="status"></p>
+</section>
+</div>
+<footer>仅在本页处理。复制后可粘贴给助手。刷新会清空选择，请先保存需要的结果。</footer>
+</main>
+<dialog id="editor" aria-labelledby="dialogTitle">
+<form id="form" autocomplete="off">
+<div class="row"><h2 id="dialogTitle">用自己的文字比较</h2><span class="spacer"></span><button type="button" class="quiet" id="cancel">取消</button></div>
+<p>把同一部分的不同写法放在一起。示例可以直接改。应用后会重新开始选择。</p>
+<div class="row wrap settings"><label for="subject">主题</label><input id="subject" maxlength="90" required>
+<label for="count">版本</label><select id="count"><option value="2">两稿</option><option value="3">三稿</option></select></div>
+<div id="fields"></div>
+<div class="row wrap"><button type="button" id="add">＋ 添加一部分</button><span class="spacer"></span><button type="submit" class="primary">开始比较</button></div>
+<p role="alert" id="warning"></p>
+</form>
+</dialog>
+<noscript>请在允许本地 JavaScript 的浏览器中打开。</noscript>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=["A","B","C"];
+const colors=[
+  ["#102849","#ffefd7","#ffc566","#447da2","#24567d","#133c62"],
+  ["#fff1d3","#3a2532","#fa673b","#da8453","#b54337","#702d35"],
+  ["#0e4945","#ffefcc","#e5eb83","#6cb6a1","#288577","#155e58"]
+];
+const headings=["海风翻书","借一页月光","听海读书"];
+const subtitles=["把喜欢的一页，读给海听。","带上一本书，来灯塔下坐坐。","浪声停一停，换你读一段。"];
+const posters={topic:"海边夜读会 · 活动海报",parts:[
+ {name:"布局",options:["标题在上，海景铺满下方","上方圆形取景，标题居中靠下","标题沿右侧竖排，海景靠左"]},
+ {name:"配色",options:["深海蓝与琥珀黄","奶油白与朱红","松石绿与柠檬黄"]},
+ {name:"文字",options:headings.map((title,i)=>title+" / "+subtitles[i])}
+]};
+const example={topic:"同步报告 · 冲突提醒",parts:[
+ {name:"标题",options:["报告有两个版本","这份报告需要你选一版","同步还差一步"]},
+ {name:"正文",options:["两边都改过，暂时保留两份。","两份修改都还在，选好后再同步。","两版都已保留，稍后也能处理。"]},
+ {name:"按钮",options:["对比版本","看看差异","选择版本"]}
+]};
+// Only fixed artwork and local numeric indices enter the SVG. All editable text uses textContent.
+function artwork([layout,tone,copy],key){
+ const [paper,ink,sun,far,mid,near]=colors[tone];
+ const round=layout===1, tall=layout===2;
+ const title=headings[copy],sub=subtitles[copy];
+ const clip="frame"+key;
+ const geometry=round?'<circle cx="180" cy="168" r="135"/>':tall?
+ '<path d="M0 57H217V243Q217 371 92 371H0Z"/>':'<rect x="0" y="126" width="360" height="272"/>';
+ const view=round?"translate(25 32) scale(.86)":tall?"translate(-59 61) scale(.96)":"translate(0 92)";
+ const sea=`
+  <circle cx="185" cy="125" r="73" fill="${sun}"/>
+  <g stroke="${paper}" fill="none" stroke-width="2">
+   <path d="M88 135h75m-38 6h53m36-49h52m-36 6h50M74 149h78"/>
+  </g>
+  <g fill="${ink}" opacity=".85">
+   <path d="M79 68q6-2 10 2 2-6 9-7-6 4-8 11-4-4-11-6m-19 13q7-1 11 2 2-5 8-6-5 4-7 11-4-5-12-7"/>
+   <path d="M284 69l1.5 7 6 1-6 1-1.5 7-1.5-7-6-1 6-1zm-184 38 1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+  </g>
+  <path fill="${far}" d="M0 166q35-8 78 5t94-2q45-11 92 2t96-3v152H0Z"/>
+  <path fill="${mid}" d="M0 184q41 11 94-2t97 1q39 12 94-1t75-4v150H0Z"/>
+  <path fill="${sun}" d="M129 169l42-6 44 1 24 4-39 1-20 4-58 1 42-5zm48 9 43-2-17 4-41 2zm-31 12 24-5 47-2-16 4-26 3zm24 4 27-2-11 4-27 2z"/>
+  <path fill="${near}" d="M0 206q32-15 88-3t99-2q62-18 100 0t73 0v125H0Z"/>
+  <g stroke="${far}" fill="none" opacity=".85" stroke-width="1.3">
+   <path d="M3 224q43-16 82-3t84-1 90 2 98 0M0 236q35-10 62-5t68 4 60-11M202 224q28-2 57 9t66 6M20 244q36-9 71 1m15 2q27 3 62-8m31-6q35-2 62 10"/>
+  </g>
+  <g transform="translate(19 0)">
+   <path fill="${paper}" d="M0 268q42-40 121-38l60 15-35 12 82 17 39 49H-23Z"/>
+   <path fill="${paper}" d="M80 233l8-87h18l10 89z"/>
+   <path fill="${ink}" d="M89 153h18l2 16H87zm-4 41h26l2 17H83zM82 143h30v6H82zm4-14 11-10 12 10z"/>
+   <path fill="${sun}" stroke="${ink}" stroke-width="2" d="M89 130h16v12H89z"/>
+   <path fill="${ink}" d="M123 224l15-13 16 13v10h-31Z"/>
+   <path fill="${sun}" d="M130 225h6v8h-6zM140 225h6v8h-6z"/>
+   <path fill="${near}" d="M55 246l32-10 39 4-17 2 22 8-54-5zm39 16 40-9 35 8-36-3z"/>
+  </g>
+  <path d="M0 281q54-30 121-8t109 3 130-21v86H0Z" fill="${mid}"/>
+  <path d="M0 295q47-12 124 2t140-10 96-4v64H0Z" fill="${near}"/>
+  <g fill="${ink}"><path d="M257 192h29l-6 6h-17zM272 163v27h-12zM275 169v21h9z"/></g>`;
+ const type=round?
+  `<text x="180" y="361" font-size="43" font-weight="bold" letter-spacing="4" text-anchor="middle">${title}</text><text x="180" y="387" font-size="15" text-anchor="middle">${sub}</text>`:
+  tall?`<text x="300" y="99" font-size="49" font-weight="bold" text-anchor="middle">${[...title].map((t,i)=>'<tspan x="300" dy="'+(i?57:0)+'">'+t+'</tspan>').join("")}</text>
+  <text x="245" y="72" font-size="15" text-anchor="middle">${[...sub].map((t,i)=>'<tspan x="245" dy="'+(i?19:0)+'">'+t+'</tspan>').join("")}</text>`:
+  `<text x="21" y="99" font-size="48" font-weight="bold" letter-spacing="4">${title}</text><text x="23" y="132" font-size="16">${sub}</text>`;
+ return `<svg class="art" role="img" aria-label="海边夜读会，${title}，${sub}6 月 21 日 19 点 30 分，旧港灯塔" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 456" width="360" height="456" style="height:auto" fill="${ink}" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <title>${title} · 海边夜读会</title>
+  <rect width="360" height="456" fill="${paper}"/>
+  <defs><clipPath id="${clip}">${geometry}</clipPath></defs>
+  <g clip-path="url(#${clip})"><g transform="${view}">${sea}</g></g>
+  <text x="21" y="30" font-size="13" letter-spacing="2">海边夜读会</text>
+  <text x="338" y="30" font-size="13" text-anchor="end" letter-spacing="2">VOL. 07</text>
+  ${type}
+  <path d="M22 409H338" stroke="${ink}" opacity=".55"/>
+  <text x="22" y="437" font-size="18" letter-spacing="2" font-weight="bold">06.21　19:30</text>
+  <text x="338" y="436" font-size="15" letter-spacing="2" text-anchor="end">旧港灯塔</text>
+ </svg>`;
+}
+function validate(data){
+ const valid=(s,n)=>typeof s==="string"&&s.trim()&&s.length<=n;
+ if(!data||!valid(data.topic,90)||!Array.isArray(data.parts)||data.parts.length<2||data.parts.length>4)
+  throw Error("请填主题和 2 至 4 个部分。");
+ const seen=new Set(),count=data.parts[0]?.options?.length;
+ for(const part of data.parts){
+  if(!valid(part?.name,14)||seen.has(part.name.trim()))throw Error("每个部分都需要不同的名字。");
+  seen.add(part.name.trim());
+  if(![2,3].includes(count)||!Array.isArray(part.options)||part.options.length!==count||!part.options.every(s=>valid(s,600)))
+   throw Error("每部分都需要同样多的写法，每格 1 至 600 字。");
+ }
+ return data;
+}
+// null is undecided. -1 means the user explicitly rejected every version of this part.
+function describe(data,picks,note){
+ const yes=[],no=[],open=[];
+ data.parts.forEach(({name,options},i)=>{
+  const v=picks[i];
+  if(v===null)open.push(name);
+  else if(v===-1)no.push(name);
+  else yes.push(name+"用 "+names[v]+"「"+options[v]+"」");
+ });
+ const out=[];
+ if(yes.length)out.push(yes.join("，")+"。");
+ if(no.length)out.push(no.length===picks.length?"这些版本都不合适，换个方向试试。":no.join("、")+"都不合适，请换个方向。");
+ if(open.length&&out.length)out.push(open.join("、")+"待定。");
+ if(note.trim())out.push(note.trim());
+ return out.length?"关于「"+data.topic+"」\n"+out.join("\n"):"";
+}
+function makeState(n){
+ let picks=Array(n).fill(null),history=[];
+ return {
+  current:()=>picks.slice(),undoable:()=>!!history.length,
+  change(action,index,value){
+   if(action==="undo"){if(history.length)picks=history.pop();return}
+   const next=picks.slice();
+   if(action==="part")next[index]=next[index]===value?null:value;
+   else if(action==="all")next.fill(next.every(v=>v===value)?null:value);
+   else if(action==="reset")next.fill(null);
+   else throw Error("无法识别这次选择。");
+   if(next.some((v,i)=>v!==picks[i])){
+    history.push(picks);
+    if(history.length>100)history.shift();
+    picks=next;
+   }
+  }
+ };
+}
+function node(tag,text,cls){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ return e;
+}
+function words(data,picks){
+ const box=node("div",undefined,"words");
+ data.parts.forEach((row,i)=>{
+  const v=picks[i];
+  box.append(v===null||v===-1?node("span",row.name+(v===null?"待定":"另想"),"pending"):node("span",row.options[v]));
+ });
+ return box;
+}
+const versions=$("versions"),controls=$("controls"),preview=$("preview"),note=$("note");
+let data,state,customData,buttons;
+function change(...args){state.change(...args);draw()}
+function start(input){
+ data=input;
+ const poster=data===posters, cols=data.parts[0].options.length;
+ state=makeState(data.parts.length);
+ buttons=[];
+ note.value="";
+ document.body.classList.toggle("textmode",!poster);
+ $("topic").textContent=data.topic;
+ $("poster").hidden=poster;
+ $("custom").textContent=poster?"换成我的文字":"编辑文字";
+ $("output").textContent=poster?"保存海报":"复制成稿";
+ $("guide").textContent=(poster?"点一张选整稿，或在下方分开挑。":"点选喜欢的句子，或在每稿下方选整稿。")+"再点一次取消。";
+ document.body.style.setProperty("--n",cols);
+ versions.replaceChildren();
+ controls.replaceChildren();
+ function pick(label,i,j){
+  const b=node("button");
+  b.setAttribute("aria-label",label);
+  b.onclick=()=>change(i===null?"all":"part",i,j);
+  buttons.push({b,i,j});
+  return b;
+ }
+ for(let j=0;j<cols;j++){
+  const b=pick("选整稿 "+names[j]+"，"+data.parts.map(r=>r.options[j]).join("，"),null,j);
+  const card=poster?b:node("div",undefined,"textcard");
+  if(poster){
+   b.className="version";b.innerHTML=artwork(data.parts.map(()=>j),names[j]);
+  }else{
+   data.parts.forEach((r,i)=>{
+    const cell=pick(r.name+" "+names[j]+"，"+r.options[j],i,j);
+    cell.textContent=r.options[j];cell.title=r.name+" "+names[j];
+    card.append(cell);
+   });
+   card.append(b);
+  }
+  const ledge=node("span",undefined,"row");
+  ledge.append(node("b",names[j]),node("span","","spacer"),node("span","选整稿"));
+  b.append(ledge);versions.append(card);
+ }
+ data.parts.forEach(({name,options},i)=>{
+  const row=node("div",undefined,"choice");
+  row.setAttribute("role","group");row.setAttribute("aria-label",name);
+  row.append(node("b",name));
+  options.forEach((value,j)=>{
+   const b=pick(name+" "+names[j]+"，"+value,i,j);
+   b.title=value;
+   if(poster&&i===1){
+    const chip=node("i");
+    chip.style.background="linear-gradient(130deg,"+colors[j][0]+" 50%,"+colors[j][2]+" 50%)";
+    b.append(chip);
+   }
+   b.append(names[j]);row.append(b);
+  });
+  const reject=pick(name+"都不要",i,-1);
+  reject.textContent="都不要";reject.className="no";row.append(reject);
+  controls.append(row);
+ });
+ draw();
+}
+function draw(){
+ const picks=state.current(),poster=data===posters;
+ buttons.forEach(({b,i,j})=>{
+  const on=i===null?picks.every(v=>v===j):picks[i]===j;
+  b.setAttribute("aria-pressed",on?"true":"false");
+  if(i===null)b.lastChild.lastChild.textContent=on?"已选整稿":"选整稿";
+ });
+ const ok=picks.filter(v=>v!==null&&v>=0).length;
+ const full=ok===picks.length, rejected=picks.includes(-1);
+ $("progress").textContent="已选 "+ok+" / "+picks.length;
+ $("undo").disabled=!state.undoable();
+ $("reset").disabled=picks.every(v=>v===null);
+ $("output").disabled=!full;
+ $("output").title=full?"":"选完所有部分后可用";
+ const blanks=data.parts.filter((_,i)=>picks[i]===null).map(row=>row.name);
+ preview.replaceChildren();
+ if(poster&&rejected)preview.append(node("div","已排除不合适的部分。可以把反馈交给助手，看看新方向。","empty"));
+ else if(poster)preview.innerHTML=artwork(picks.map(v=>v??0),"Preview");
+ else preview.append(words(data,picks));
+ $("hint").textContent=full?(poster?"可保存为矢量海报，也可以只复制你的选择。":"复制前读一遍，确认拼起来没有遗漏、重复或矛盾。"):
+   rejected?"已否决的部分不会写进成稿。":poster?"预览暂用 A 的"+blanks.join("、")+"，这些还没选。":"未选部分会留空。也可以只把选中的部分交给助手。";
+ feedback();
+}
+function feedback(){
+ const text=describe(data,state.current(),note.value);
+ $("copy").disabled=!text;
+ $("feedback").textContent=text||"选好一处，这里就会生成可以发给助手的反馈。";
+ $("status").textContent="";
+}
+async function copy(text){
+ const status=$("status");
+ try{
+  await navigator.clipboard.writeText(text);
+  status.textContent="已复制。";
+ }catch{
+  const temp=node("textarea");temp.value=text;temp.readOnly=true;
+  status.replaceChildren(temp);temp.style.width="100%";temp.select();
+  let done=false;
+  try{done=document.execCommand("copy")}catch{}
+  if(done)status.textContent="已复制。";
+  else status.prepend("请手动复制选中的文字。");
+ }
+}
+$("copy").onclick=()=>copy(describe(data,state.current(),note.value));
+$("output").onclick=()=>{
+ const picks=state.current();
+ if(picks.some(v=>v===null||v===-1))return;
+ if(data!==posters)return copy(data.parts.map((part,i)=>part.options[picks[i]]).join("\n"));
+ const link=node("a"),file=new Blob([artwork(picks,"Print")],{type:"image/svg+xml;charset=utf-8"});
+ const url=URL.createObjectURL(file);
+ link.href=url;link.download="海边夜读会-"+picks.map(v=>names[v]).join("")+".svg";
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+};
+$("reset").onclick=()=>change("reset");
+$("undo").onclick=()=>change("undo");
+$("reject").onclick=()=>change("all",null,-1);
+note.oninput=feedback;
+const dialog=$("editor"),fields=$("fields"),count=$("count");
+function flipCount(){
+ const n=Number(count.value);
+ dialog.style.setProperty("--n",n);
+ for(const row of fields.children){
+  [...row.querySelectorAll("textarea")].forEach((t,j)=>{t.disabled=j>=n;t.parentNode.hidden=t.disabled});
+  row.querySelector("button").disabled=fields.children.length<=2;
+ }
+ $("add").disabled=fields.children.length>=4;
+}
+function addPart(item){
+ const field=node("fieldset"),head=node("div",undefined,"row"),input=node("input");
+ input.required=true;input.maxLength=14;input.placeholder="部分名称";input.value=item.name;
+ input.setAttribute("aria-label","部分名称");
+ const remove=node("button","移除","quiet");remove.type="button";remove.onclick=()=>{field.remove();flipCount()};
+ head.append(input,node("span","","spacer"),remove);
+ const opts=node("div",undefined,"options");
+ names.forEach((letter,i)=>{
+  const label=node("label",letter),t=node("textarea");
+  t.maxLength=600;t.rows=2;t.required=true;t.value=item.options[i]??"";
+  label.append(t);opts.append(label);
+ });
+ field.append(head,opts);fields.append(field);flipCount();
+}
+$("custom").onclick=()=>{
+ const item=customData||example;
+ $("subject").value=item.topic;count.value=item.parts[0].options.length;
+ fields.replaceChildren();item.parts.forEach(addPart);$("warning").textContent="";
+ dialog.showModal();
+};
+$("add").onclick=()=>addPart({name:"",options:[]});
+$("cancel").onclick=()=>dialog.close();
+$("form").onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const parts=[...fields.children].map(row=>({
+   name:row.querySelector("input").value.trim(),
+   options:[...row.querySelectorAll("textarea")].filter(t=>!t.disabled).map(t=>t.value)
+  }));
+  customData=validate({topic:$("subject").value.trim(),parts});
+  dialog.close();start(customData);
+ }catch(error){$("warning").textContent=error.message}
+};
+count.onchange=flipCount;
+$("poster").onclick=()=>{if(confirm("切换会清空当前选择和补充说明，文字素材仍会留在本页。继续吗？"))start(posters)};
+try{
+ const initial=JSON.parse($("material").textContent);
+ if(initial!==null)customData=validate(initial);
+ start(customData||posters);
+}catch{
+ start(posters);$("status").textContent="未能载入自定义材料，当前显示示例。请检查材料格式。";
+}
+</script>
+</body>
+</html>

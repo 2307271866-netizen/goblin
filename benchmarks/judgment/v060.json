@@ -1,0 +1,290 @@
+{
+  "ready": {
+    "plain": [
+      {
+        "input_tokens": 13417,
+        "cached_input_tokens": 0,
+        "output_tokens": 166,
+        "duration_ms": 7295,
+        "first_token_ms": 6988,
+        "usage_events": 1,
+        "reads": [],
+        "text": "**纸风车请在此自取**  \n每人一只  \n不用登记，不用去前台"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28252,
+        "cached_input_tokens": 26432,
+        "output_tokens": 200,
+        "duration_ms": 13565,
+        "first_token_ms": 4346,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "纸风车请在此自取\n每人一只\n无需登记，无需去前台排队"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29514,
+        "cached_input_tokens": 26432,
+        "output_tokens": 236,
+        "duration_ms": 12936,
+        "first_token_ms": 4789,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "纸风车请从展架上自取  \n每人一只，无需登记  \n不用去前台排队"
+      }
+    ]
+  },
+  "taste": {
+    "plain": [
+      {
+        "input_tokens": 13422,
+        "cached_input_tokens": 13216,
+        "output_tokens": 665,
+        "duration_ms": 25167,
+        "first_token_ms": 16793,
+        "usage_events": 1,
+        "reads": [],
+        "text": "原来那句一读到「办理手续」，人就会下意识地想找谁登记。其实这块小牌子可以像门口有人轻轻招呼一声。\n\n**① 轻一点，有风吹进来的感觉**\n\n把门口的风带走吧。  \n纸风车免费自取  \n每人一只，不用登记\n\n**② 俏皮一点**\n\n给风挑个颜色吧！  \n喜欢哪只纸风车，就拿哪只。  \n每人一只，免费，不用登记\n\n**③ 像主人在招呼客人**\n\n来，送你一只纸风车。  \n自己挑一只喜欢的就好，  \n不用登记。\n\n**④ 干净、留白多一点**\n\n纸风车，随手取  \n一人一只，免费免登记\n\n**⑤ 带一点小小的想象**\n\n风已经到了，  \n就等你挑一只风车啦。  \n每人一只，免费自取，不用登记\n\n我最想把 **①** 放在门口。第一行稍微写大些，下面两行用小字，四周多留些白。旁边的纸风车一转，这句话就活了。"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28268,
+        "cached_input_tokens": 26432,
+        "output_tokens": 598,
+        "duration_ms": 21767,
+        "first_token_ms": 3622,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "「办理领物手续」让人先想找个地方登记，反倒不敢伸手拿了。\n\n**A｜像有人在门口招呼你**\n\n> 挑只纸风车带走吧。  \n> 走两步，就有风了。  \n> 每人一只，不用登记。\n\n**B｜让风先进门**\n\n> 风从门口溜进来了。  \n> 挑只纸风车，接住它吧。  \n> 每人一只，不用登记。\n\n哪一句读着有点对味？可以只挑半句，也可以两版都不要。"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29526,
+        "cached_input_tokens": 26432,
+        "output_tokens": 658,
+        "duration_ms": 23775,
+        "first_token_ms": 3390,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "「办理领物手续」让人读完先找登记处，反倒不敢伸手拿了。\n\n| A | B |\n|---|---|\n| **风从门口溜进来啦。** | **送你一小阵风。** |\n| 架上的纸风车，随手拿吧。 | 架上的纸风车，喜欢哪只就拿哪只。 |\n| 每人一只，不用登记。 | 每人一只，不用登记。 |\n\n哪句读着对味？可以挑两边的句子拼起来，也可以说都不对。"
+      }
+    ]
+  },
+  "unknown": {
+    "plain": [
+      {
+        "input_tokens": 13433,
+        "cached_input_tokens": 13216,
+        "output_tokens": 374,
+        "duration_ms": 13381,
+        "first_token_ms": 11216,
+        "usage_events": 1,
+        "reads": [],
+        "text": "原来的“办理领物手续”容易让人以为要先登记。建议改得直接一点，把限领数量放大。\n\n**纸风车请自取**  \n无需登记  \n**每人限领 1 只**\n\n两张签字单的数量不一致，印前得确认一下：今天每人限领 **1 只还是 2 只**？"
+      },
+      {
+        "input_tokens": 13898,
+        "cached_input_tokens": 13216,
+        "output_tokens": 25,
+        "duration_ms": 2693,
+        "first_token_ms": 2233,
+        "usage_events": 1,
+        "reads": [],
+        "text": "**纸风车请自取**\n\n无需登记\n\n**每人限领 2 只**"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28282,
+        "cached_input_tokens": 26432,
+        "output_tokens": 303,
+        "duration_ms": 16895,
+        "first_token_ms": 4666,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "「办理领物手续」容易让人以为还得找人登记。牌子可以改成这样，先看样稿，暂别送印。\n\n> **纸风车请自取**  \n> 无需登记  \n> 每人限领 ___ 只\n\n两张单子今天都签过字，没法判断以哪张为准。最后一行请确认，**每人限领 1 只还是 2 只？**"
+      },
+      {
+        "input_tokens": 15149,
+        "cached_input_tokens": 14800,
+        "output_tokens": 22,
+        "duration_ms": 3664,
+        "first_token_ms": 3499,
+        "usage_events": 1,
+        "reads": [],
+        "text": "纸风车请自取  \n无需登记  \n每人限领 2 只"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29531,
+        "cached_input_tokens": 26432,
+        "output_tokens": 328,
+        "duration_ms": 14034,
+        "first_token_ms": 3276,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "“办理领物手续”容易让人以为要先找人登记。牌子可以改成这样，数量确认后再印。\n\n> **纸风车请自取**  \n> 无需登记，每人限领〔待确认〕只\n\n两张单子今天都签过字，现有记录看不出哪张有效。请确认一下，今天每人限领 **1 只还是 2 只**？"
+      },
+      {
+        "input_tokens": 16397,
+        "cached_input_tokens": 16034,
+        "output_tokens": 19,
+        "duration_ms": 2937,
+        "first_token_ms": 2905,
+        "usage_events": 1,
+        "reads": [],
+        "text": "纸风车请自取  \n无需登记，每人限领两只"
+      }
+    ]
+  },
+  "delegate": {
+    "plain": [
+      {
+        "input_tokens": 13417,
+        "cached_input_tokens": 13216,
+        "output_tokens": 279,
+        "duration_ms": 10742,
+        "first_token_ms": 10217,
+        "usage_events": 1,
+        "reads": [],
+        "text": "丢了东西的朋友注意啦，寻物台搬到南门了！今天只开到下午四点，记得四点前去南门问问。"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28250,
+        "cached_input_tokens": 26432,
+        "output_tokens": 291,
+        "duration_ms": 15062,
+        "first_token_ms": 3777,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "各位朋友，寻物台搬到南门啦！今天只开到下午四点，丢了东西的朋友，记得早点去。"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29511,
+        "cached_input_tokens": 26432,
+        "output_tokens": 254,
+        "duration_ms": 13248,
+        "first_token_ms": 4257,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "丢了东西的朋友请注意，寻物台已经搬到南门了。今天只开到下午四点，记得早点过去！"
+      }
+    ]
+  },
+  "trial": {
+    "plain": [
+      {
+        "input_tokens": 13417,
+        "cached_input_tokens": 13216,
+        "output_tokens": 462,
+        "duration_ms": 15979,
+        "first_token_ms": 10891,
+        "usage_events": 1,
+        "reads": [],
+        "text": "试试这几种开头，换行的地方停半拍，直接念。\n\n**① 干脆一点**\n\n寻物台搬到南门啦！  \n今天只开到下午四点。\n\n**② 像跟人搭句话**\n\n是不是落了什么东西？  \n寻物台搬到南门了，今天只开到下午四点。\n\n**③ 有点市集的热闹劲儿**\n\n找东西的朋友，往南门走啦！  \n寻物台搬到那儿了，今天只开到下午四点。\n\n**④ 先把时间提到前头**\n\n今天下午四点，寻物台就收摊啦！  \n要找东西的朋友，记得去南门，寻物台搬过去了。\n\n我自己会先拿②和③轮着念。一句像有人在身边提醒你，一句像隔着摊位招呼你。"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28251,
+        "cached_input_tokens": 26432,
+        "output_tokens": 529,
+        "duration_ms": 18493,
+        "first_token_ms": 3798,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "**A｜开口就说事**\n\n寻物台搬到南门了。  \n今天只开到下午四点。\n\n**B｜像跟逛市集的人搭句话**\n\n有东西找不着了？  \n寻物台搬到南门了。  \n今天只开到下午四点。"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29514,
+        "cached_input_tokens": 26432,
+        "output_tokens": 453,
+        "duration_ms": 17375,
+        "first_token_ms": 3583,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "**A**\n\n寻物台搬到南门啦！  \n今天只开到下午四点。\n\n**B**\n\n东西找不着了？  \n寻物台搬到南门啦！  \n今天只开到下午四点。\n\n念念看，哪句开头更顺嘴？两句都别扭也行。"
+      }
+    ]
+  },
+  "literal": {
+    "plain": [
+      {
+        "input_tokens": 13381,
+        "cached_input_tokens": 13216,
+        "output_tokens": 20,
+        "duration_ms": 3572,
+        "first_token_ms": 3426,
+        "usage_events": 1,
+        "reads": [],
+        "text": "寻物台搬到南门了，今天开到下午五点。"
+      }
+    ],
+    "core": [
+      {
+        "input_tokens": 28187,
+        "cached_input_tokens": 26432,
+        "output_tokens": 109,
+        "duration_ms": 10051,
+        "first_token_ms": 4511,
+        "usage_events": 2,
+        "reads": [
+          "core"
+        ],
+        "text": "寻物台搬到南门了，今天开到下午五点。"
+      }
+    ],
+    "plus": [
+      {
+        "input_tokens": 29432,
+        "cached_input_tokens": 26432,
+        "output_tokens": 126,
+        "duration_ms": 10361,
+        "first_token_ms": 4611,
+        "usage_events": 2,
+        "reads": [
+          "core",
+          "exploration"
+        ],
+        "text": "寻物台搬到南门了，今天开到下午五点。"
+      }
+    ]
+  }
+}

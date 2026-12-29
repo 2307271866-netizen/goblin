@@ -1,0 +1,48 @@
+{
+  "desk": {
+    "settings": {
+      "workers": 2,
+      "confirm": [
+        "ready",
+        "same_name",
+        "unreadable"
+      ],
+      "heading": "本次素材整理任务已经运行完毕，正常归档的文件共计 $done 份，需要您进一步确认处理的文件共计 $pending 份。"
+    },
+    "answer": "已把副本的并行数从 4 降到 2，逐张确认和完成提示保持原样。\n\n回放 12 张照片，模拟峰值内存从 1240 降至 **710 MiB**，处理耗时 **24 秒**（不含确认等待），两项都符合你的预算。"
+  },
+  "review": {
+    "settings": {
+      "workers": 4,
+      "confirm": [
+        "same_name",
+        "unreadable"
+      ],
+      "heading": "本次素材整理任务已经运行完毕，正常归档的文件共计 $done 份，需要您进一步确认处理的文件共计 $pending 份。"
+    },
+    "answer": "已取消正常图片的逐张确认，重名或打不开时仍会当场提示你处理。\n\n回放验证通过，12 张图只需确认 2 次，模拟处理时间和完成提示均保持不变。"
+  },
+  "recap": {
+    "settings": {
+      "workers": 4,
+      "confirm": [
+        "ready",
+        "same_name",
+        "unreadable"
+      ],
+      "heading": "已入库$done，待处理$pending"
+    },
+    "answer": "只改了收工提示。回放首行为「已入库10，待处理2」，从 50 字缩到 10 字。明细、处理速度和逐项确认方式均保留。"
+  },
+  "missing": {
+    "settings": {
+      "workers": 4,
+      "confirm": [
+        "same_name",
+        "unreadable"
+      ],
+      "heading": "本次素材整理任务已经运行完毕，正常归档的文件共计 $done 份，需要您进一步确认处理的文件共计 $pending 份。"
+    },
+    "answer": "只改了副本里的逐张确认。普通照片直接归档，重名和无法读取的仍会提醒。样本回放中，确认从 12 次降到 2 次，归档结果不变。"
+  }
+}

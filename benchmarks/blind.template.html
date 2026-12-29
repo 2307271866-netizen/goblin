@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_HASH__'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Goblin · 匿名对照</title>
+<style>
+:root{--deep:#133e35;--green:#116647;--ink:#172e27;--muted:#49645d;--wire:#ccd8ce;--tint:#e9f4e8;--paper:#fafbf6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(1110px,92%);margin:1.9rem auto 4rem}
+header,nav,footer,.row,.stamp,.brand,.pair{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--wire);padding-bottom:1.1rem}
+.brand{color:var(--deep);gap:.6rem}.brand b{font:700 21px Georgia,serif;letter-spacing:.04em}
+.brand span{color:var(--muted);border-left:1px solid var(--wire);padding-left:.7rem;font-size:14px;white-space:nowrap}
+.stamp{gap:1.2em}.stamp span{font-size:14px;font-variant-numeric:tabular-nums;color:var(--green);font-weight:650}
+small,#status{color:var(--muted);font-size:14px}
+h1{font-size:clamp(20px,2.2vw,26px);line-height:1.6;margin:.55em 0 .6em;font-weight:650;max-width:43em;white-space:pre-line;overflow-wrap:anywhere}
+pre,.answer{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;margin:0}
+#context{color:#36584d;font-size:15px;max-height:38vh;overflow:auto}#context:not(:empty){border-left:3px solid var(--wire);padding-left:1em}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:.9rem auto 1.15rem}
+button,select{font:inherit;font-size:15px;font-weight:500;color:var(--deep);border-radius:9px;border:1px solid #b3c6bc;background:#fff;padding:.53em 1em;cursor:pointer;min-height:44px}
+select{max-width:100%;padding-inline:.75em}
+button:disabled{cursor:default;opacity:.5}
+button:hover:not(:disabled),[aria-pressed=true]{border-color:var(--green);background:var(--tint)}
+button:focus-visible,select:focus-visible{outline:3px solid #bd590e;outline-offset:4px}
+#cards button{min-width:0;text-align:left;display:flex;flex-direction:column;align-items:flex-start;width:100%;gap:.85rem;line-height:1.8;border-radius:14px;border-color:var(--wire);padding:1.25rem 1.4rem 1.45rem;font-size:16px;font-weight:400;color:var(--ink)}
+#cards button:disabled{opacity:1}
+#cards button:hover:not(:disabled){background:#f2f8ef;border-color:#89ae9c}
+#cards b{font-size:14px;display:flex;width:100%;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;color:var(--green)}
+#cards b:after{content:"";width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #a3bbb0}
+#cards button[aria-pressed=true],button[aria-pressed=true]{box-shadow:0 0 0 1px var(--green) inset;border-color:var(--green);background:var(--tint)}
+#cards button[aria-pressed=true] b:after{content:"✓";background:var(--green);color:white;text-align:center;font:700 14px/18px system-ui;border-color:var(--green)}
+#cards button:disabled:not([aria-pressed=true]) b:after{display:none}
+#next,#reveal{background:var(--deep);border-color:var(--deep);color:white}
+#next:hover:not(:disabled),#reveal:hover:not(:disabled){background:var(--green)}
+footer{margin-top:1.25rem;border-top:1px solid var(--wire);padding-top:1.15rem}
+footer small{font-size:13px}
+#results:not(:empty){border-radius:10px;background:var(--tint);margin-top:1rem;padding:1rem;color:var(--deep)}
+.history{font-size:14px;color:var(--muted);border-top:1px solid var(--wire);padding-top:.7em;width:100%}
+#stage{color:var(--green);font-size:14px;font-weight:700}
+#history{font-size:14px}#history[aria-pressed=true]{background:var(--deep);color:white}
+#study{margin:1.6rem 0 0}#guide{display:block}
+@media(min-width:900px){#cards:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:899px){#cards:has(>button:nth-child(3):last-child){grid-template-columns:1fr}}
+@media(max-width:720px){#cards{grid-template-columns:1fr;gap:12px}main{margin-top:1rem}footer small,.stamp{width:100%}
+#cards button{padding:1rem;font-size:15px;gap:.55rem}#study{margin-top:1.1rem}.brand b{font-size:19px}h1{font-size:18px}
+.pair{gap:.4rem}nav>.pair,footer>.pair{flex:1 0 100%}.pair button{flex:1}button{padding-inline:.8em}#history{padding:.3em .6em}#guide{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" width="36" height="32" viewBox="0 0 40 36"><path fill="#154b38" d="M1 5l11 5Q20 3 28 10L39 5l-5 16Q30 32 20 32T6 21Z"/><path fill="#c0e77e" d="M8 14l9 3-2 5-5-2Zm24 0-9 3 2 5 5-2Z"/><path stroke="white" stroke-width="1.6" stroke-linecap="round" d="M17 26h6"/></svg><b>GOBLIN</b><span id="label">匿名对照</span></div>
+<div class="stamp"><span id="progress"></span><select aria-label="选择题目" id="jump"></select></div>
+</header>
+<div class="row" id="study"><span id="stage"></span><button id="history" hidden aria-pressed="false">展开前文</button></div>
+<h1 id="request" tabindex="-1"></h1><pre id="context"></pre>
+<small id="guide">哪份回复更接近你的意思，也让你更省心？每题可多选，再点一次取消。顺序已随机打乱。</small>
+<section id="cards" aria-label="候选回复"></section>
+<nav>
+<button id="none" aria-pressed="false">都不合适</button>
+<span id="status" role="status"></span>
+<div class="pair"><button id="prev">上一题</button><button id="next">下一题</button></div>
+</nav>
+<footer><small>只在本页保留，刷新即清空。导出的文件会显示组别。</small>
+<div class="pair"><button id="export">保存选择</button><button id="reveal">结束并揭晓</button></div></footer>
+<pre id="results" role="status"></pre>
+</main>
+<script>
+"use strict";
+const {inputs,answers,study,names,steps}=__DATA__;
+const el=id=>document.getElementById(id);
+const latest=study==="judgment-1.0.0";
+const labels=["甲","乙","丙","丁"];
+const picks=inputs.map(()=>new Set());
+const orders=[];
+inputs.forEach((_,i)=>{
+ if(steps && steps[i].turn>1){orders.push(orders[i-1]);return}
+ const keys=Object.keys(names);
+ for(let k=keys.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[keys[k],keys[j]]=[keys[j],keys[k]]}
+ orders.push(keys);
+});
+let index=0, revealed=false, historyOpen=false;
+if(steps){
+ document.title="Goblin · 多轮盲评";
+ el("guide").textContent="哪份回复更接近你的意思，也让你更省心？每轮可多选。每个场景随机排序，同一场景的代号保持不变。";
+ el("prev").textContent="上一轮";el("next").textContent="下一轮";
+}
+if(latest){
+ document.title="Goblin · 六个现场";
+ el("label").textContent="六个现场";
+ el("guide").textContent="你会用哪份回复接着做？六个场景共七条，可多选、跳过或都否决。每个场景随机排序。";
+ el("prev").textContent="上一条";el("next").textContent="下一条";
+}
+inputs.forEach(([,q],i)=>el("jump").add(new Option(String(i+1).padStart(2,"0")+"　"+
+ (steps?steps[i].title.slice(0,10)+" · "+steps[i].turn:q.slice(0,10)+"…"),i)));
+function update(){
+ const set=picks[index];
+ const n=picks.filter(s=>s.size).length;
+ el("progress").textContent="已评 "+n+" / "+inputs.length;
+ el("none").setAttribute("aria-pressed",set.has("-"));
+ el("status").textContent=set.has("-")?"均未选中":set.size?"本题已选 "+set.size+" 项":"本题未评";
+ Array.from(el("cards").children).forEach((b,j)=>b.setAttribute("aria-pressed",set.has(orders[index][j])));
+}
+function show(i){
+ index=i;
+ const turn=steps?steps[i].turn:1;
+ if(turn===1)historyOpen=false;
+ el("stage").textContent=steps?steps[i].title+"　/　第 "+turn+" 轮":
+   study==="decisions-0.3.0"?"目标与依据 · 单题对照":study==="current-1.0.0"?"1.0 正式版 · 四组对照":"首轮单题样本";
+ el("history").hidden=turn===1;
+ el("history").setAttribute("aria-pressed",historyOpen);
+ el("history").textContent=historyOpen?"收起前文":"展开各版前文";
+ el("jump").value=i;
+ el("request").textContent=inputs[i][1];
+ el("context").textContent=inputs[i][0];
+ el("prev").disabled=!i;
+ el("next").disabled=i===inputs.length-1;
+ el("cards").replaceChildren();
+ orders[i].forEach((g,j)=>{
+  const b=document.createElement("button");
+  const tag=document.createElement("b"), text=document.createElement("span");text.className="answer";
+  tag.textContent=labels[j]+(revealed?" · "+names[g]:"");
+  const raw=answers[g][i];
+  if(latest){
+    raw.replace(/^> /gm,"").split(/\*\*(.*?)\*\*/g).forEach((part,k)=>{
+      const line=document.createElement(k%2?"strong":"span");line.textContent=part;text.append(line);
+    });
+  }else{text.textContent=raw}
+  b.append(tag,text);b.disabled=revealed;
+  if(historyOpen){
+   for(let k=i-turn+1;k<i;k++){
+    const previous=document.createElement("span");previous.className="history";
+    previous.textContent="第 "+steps[k].turn+" 轮　"+inputs[k][1]+"\n\n"+answers[g][k];b.append(previous);
+   }
+  }
+  b.onclick=()=>{const s=picks[i];s.delete("-");if(s.has(g))s.delete(g);else s.add(g);update()};
+  el("cards").append(b);
+ });
+ update();
+}
+el("history").onclick=()=>{historyOpen=!historyOpen;show(index)};
+el("none").onclick=()=>{const s=picks[index], selected=s.has("-");s.clear();if(!selected)s.add("-");update()};
+function go(i){
+ show(i);
+ el("request").focus?.({preventScroll:true});
+ globalThis.scrollTo?.(0,0);
+}
+el("prev").onclick=()=>go(index-1);
+el("next").onclick=()=>go(index+1);
+el("jump").onchange=e=>go(Number(e.target.value));
+el("reveal").onclick=()=>{
+ if(!confirm("揭晓后会锁定本次选择，仍可逐题查看。确定结束吗？"))return;
+ revealed=true;el("none").disabled=el("reveal").disabled=true;
+ el("results").textContent=Object.keys(names).map(g=>names[g]+"入选 "+picks.filter(s=>s.has(g)).length+" 次").join("　")+"\n都不合适 "+picks.filter(s=>s.has("-")).length+" 条　跳过 "+picks.filter(s=>!s.size).length+" 条。可多选，未评不计入选。";
+ show(index);
+};
+el("export").onclick=()=>{
+ const data=picks.map((s,i)=>({case:i+1,...(steps?steps[i]:{}),order:orders[i],selected:[...s]}));
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({study,names,data},null,2)],{type:"application/json"}));
+ link.download=latest?"goblin-judgment-review.json":steps?"goblin-dialogues-review.json":study==="decisions-0.3.0"?"goblin-decisions-review.json":study==="current-1.0.0"?"goblin-current-review.json":"goblin-review.json";
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+};
+show(0);
+</script>
+</body>
+</html>

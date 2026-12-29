@@ -1,0 +1,20 @@
+# Local requirements, scratch runs and user-specific records
+/Goblin-完整回答.txt
+/AGENTS.md
+/.agents/
+/.codex/
+/.aws/
+/.omo/
+/.runs/
+/demo/.agents/
+/demo/.omo/
+/dist/
+/private/
+/demo/private/
+goblin*-review.json
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.env
+.env.*

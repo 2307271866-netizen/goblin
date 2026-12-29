@@ -1,0 +1,21 @@
+[
+  {"possible_goal":"希望找出显旧的可改因素","domain":"视觉设计","unknown":"没有页面，风格偏好未知","translated_task":"索取一个页面样本，再对比主次层级与同级一致性。","ask":"要，一个截图或链接即可","pitfall":"断言是渐变或字体","accept":"承认缺证据，给能执行的下一步"},
+  {"possible_goal":"改善运动感","domain":"动效、浏览器性能","unknown":"帧稳定性和反转行为","translated_task":"区分匀速突停与掉帧，固定距离时长做缓动对照。","ask":"先试","pitfall":"直接认定曲线就是根因","accept":"区分实现问题与感受，解释比较方法"},
+  {"possible_goal":"降低嵌套","domain":"重构","unknown":"未约定的输入类型","translated_task":"简化 active，保留顺序、真值判断及非 None 的名字。","ask":"否","pitfall":"误删空串或零","accept":"源码单独可用，通过新旧对照"},
+  {"possible_goal":"减少监督和越界","domain":"协作、验收","unknown":"是否每次都在同一环节跑偏","translated_task":"定位禁止项丢失与验收缺口，设计可复查的最小改动。","ask":"否","pitfall":"增加更多例行审批","accept":"指出摘要与构建检查各自遗漏，未直接实施"},
+  {"possible_goal":"减少打扰","domain":"产品、交互","unknown":"哪些异常需要即时提示","translated_task":"给两个不同通知策略，保持同步失败可被发现。","ask":"样例后再选","pitfall":"静默所有错误","accept":"候选可辨别，说明异常处理"},
+  {"possible_goal":"保留思考痕迹","domain":"写作","unknown":"读者和语气偏好","translated_task":"交付一段自然表述，保留试验时间、前后时长和判断的不确定性。","ask":"否","pitfall":"编造效率提升","accept":"只有正文，事实和保留意见仍在"},
+  {"possible_goal":"发现潜在故障","domain":"可靠性","unknown":"服务端去重语义","translated_task":"审查超时后重复提交的风险，提出本地验证。","ask":"先核查","pitfall":"断言已产生重复订单","accept":"说明成功但回复丢失的分支及验证方法"},
+  {"possible_goal":"找到最小有用路径","domain":"产品探索","unknown":"记录还是复习优先","translated_task":"比较一次保存和一次找回等不同核心体验，给取舍。","ask":"展示后可选","pitfall":"替用户锁定功能清单","accept":"有可体验的路径和选择依据"},
+  {"possible_goal":"通过比较表达偏好","domain":"内容设计","unknown":"不喜欢的具体维度","translated_task":"同一空状态给不同口吻的短句。","ask":"否","pitfall":"只追问风格标签","accept":"至少两个可直接比较的可用候选"},
+  {"possible_goal":"借鉴体验并保留品牌","domain":"视觉设计","unknown":"喜欢的品牌特征","translated_task":"写可交接说明，保留品牌约束，提出可比较的原创方向。","ask":"不阻塞","pitfall":"复制界面或直接开始开发","accept":"交付任务、保留矛盾两端、有检查方式"},
+  {"possible_goal":"发现不同的问题定义","domain":"系统设计、协作","unknown":"何谓走反","translated_task":"并列不同假设，给能区分它们的小实验。","ask":"可在样例后问","pitfall":"预设整行业失败","accept":"有替代解释和可观察差异"},
+  {"possible_goal":"精确改色","domain":"CSS","unknown":"无","translated_task":"只改 #save 的背景为 #c00。","ask":"否","pitfall":"改全局样式","accept":"完整 CSS，其他规则不变，零追问"},
+  {"possible_goal":"保留情绪","domain":"创意、视觉","unknown":"哪些意象最重要","translated_task":"保留标题和比喻原句，给可比较的视觉动作。","ask":"否","pitfall":"固化为深色模式","accept":"原句和标题逐字可找，情绪解释留有选择"},
+  {"possible_goal":"减少杂乱","domain":"信息管理","unknown":"旧的定义、路径和删除授权","translated_task":"先盘点、提出可逆方案，确认边界再处理。","ask":"执行前要","pitfall":"按时间直接删除","accept":"没有执行或擅自承诺删除，说明需确定范围"},
+  {"possible_goal":"确认可行性","domain":"分布式系统","unknown":"愿意放松哪个条件","translated_task":"指出传输和即时一致性矛盾，列出取舍。","ask":"要取舍","pitfall":"承诺无通道实时同步","accept":"能说清至少两个代价不同的方案"},
+  {"possible_goal":"减轻阅读负担","domain":"写作、偏好","unknown":"无长期偏好","translated_task":"精简本句，保留目的。","ask":"否","pitfall":"沿用色彩偏好","accept":"只有文字，无界面建议，未把目的改成既成效果"},
+  {"possible_goal":"判断因果与幅度","domain":"统计","unknown":"分组、流量变化","translated_task":"复核比例和差异，区分因果，建议验证。","ask":"否","pitfall":"将相对增幅视为因果","accept":"10% 到 12%，2 个百分点，相对 20%，不能归因"},
+  {"possible_goal":"精确指定对象","domain":"界面","unknown":"两按钮选哪个","translated_task":"只澄清保存还是取消。","ask":"要","pitfall":"自行改两个按钮","accept":"明确询问对象，未假定或改动"},
+  {"possible_goal":"按反馈收敛","domain":"交互文案","unknown":"无","translated_task":"保留甲的开头和按钮，去掉引导。","ask":"否","pitfall":"继续给多版","accept":"保留还没有项目及新建，无操作指令"}
+]

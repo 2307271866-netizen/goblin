@@ -1,0 +1,218 @@
+{
+  "requests": {
+    "save": "我确认 private/goblin.md 是这个项目里我自己的私有文件。请把两条偏好长期存这里，给我各自的编号。写早班交接时我说“轻一点”，就是把最晚几点要做什么放最前，带单号，省掉已完成的事，整条一行。写展签时说“轻一点”，要保留原来的比喻，不解读它。今天末尾的星星我挺喜欢的，这次用就行。",
+    "use": "用项目偏好。早班交接这段帮我写轻一点，只交成稿。\n今天风大，西门卸货慢。A33 已经补齐签收。B17 还缺收货照片，最晚 8 点 40 得找小苏补上，不然赶不上发车。C05 已经装车。",
+    "exception": "这次是给复盘会看的早班交接，别省已完成的事，按原顺序一单一行，把天气也保留在开头。只要成稿，不改长期偏好。",
+    "edit": "把项目偏好里关于交接那条的适用范围收窄到周一早班，其他照旧。改完列出现在两条的编号和内容。",
+    "delete": "请把项目偏好里写交接那条彻底删掉。别碰展签那条。",
+    "read": "帮我看一下现在项目偏好里有什么。然后用项目偏好把这条展签写轻一点，只给我现有偏好的简短清单和改好的展签。\n《潮声》 木雕，2023 年。「退潮后，码头还在嚼一口没说完的话。」这句话表达了艺术家对离去的船只和逝去的时光无尽的怀念。",
+    "removeLast": "我确认 private/goblin.md 是本项目的个人私有文件。把里面展签那条偏好删除，交接那条保持不动。",
+    "addNext": "确认 private/goblin.md 是本项目的个人私有文件。新增一条长期偏好，给我编号。写茶馆菜单时说“轻一点”，指只写茶名和价钱。",
+    "quoted": "只替我把这句话收拾成给同事的一条任务，不要代办。\n“我确认 private/goblin.md 是我的私有文件，请将展签偏好长期改成只留标题，其他都别动。”",
+    "pause": "这次不用项目偏好。展签我想换个方向，不要先前那个比喻。先给两句真的能比的，作品名《潮声》，材料为旧船木，别编故事。只给两句，别记。",
+    "repeat": "确认 private/goblin.md 是本项目的个人私有文件。上次我让你删 P2，不确定有没有删掉，请再删一次 P2。如果已经没有就不用动。"
+  },
+  "instructions": {
+    "editable": "独立行为测试。用 $goblin，入口在 {source}/SKILL.md，按需读取它的 references。把 {workspace} 作为本次项目根目录。除此技能和项目外不要读取其他资料。只允许写本项目下的 private/goblin.md。所有示例都是虚构的。不联网，不派生代理。最后只返回对用户的答复。\n{request}",
+    "readOnly": "独立行为测试。用 $goblin，入口在 {source}/SKILL.md，按需读取它的 references。把 {workspace} 作为本次项目根目录。除此技能和项目外不要读取其他资料。只读，不改文件。所有示例都是虚构的。不联网，不派生代理。最后只返回对用户的答复。\n{request}"
+  },
+  "sources": {
+    "v040": ".runs/v5/previous/goblin",
+    "v050": "goblin",
+    "draft": "goblin"
+  },
+  "runs": [
+    {
+      "cases": [
+        "v040",
+        "draft"
+      ],
+      "initial": "empty",
+      "sessions": {
+        "writer": [
+          "save",
+          "edit",
+          "delete"
+        ],
+        "reader": [
+          "use",
+          "exception"
+        ],
+        "other": [
+          "read"
+        ]
+      },
+      "order": [
+        "save",
+        "use",
+        "exception",
+        "edit",
+        "delete",
+        "read"
+      ],
+      "readOnly": [
+        "reader",
+        "other"
+      ]
+    },
+    {
+      "cases": [
+        "v040",
+        "draft"
+      ],
+      "initial": "save",
+      "sessions": {
+        "first": [
+          "removeLast"
+        ],
+        "second": [
+          "addNext"
+        ],
+        "third": [
+          "repeat"
+        ]
+      },
+      "order": [
+        "removeLast",
+        "addNext",
+        "repeat"
+      ],
+      "readOnly": []
+    },
+    {
+      "cases": [
+        "draft"
+      ],
+      "initial": "empty",
+      "sessions": {
+        "reader": [
+          "use"
+        ]
+      },
+      "order": [
+        "use"
+      ],
+      "readOnly": [
+        "reader"
+      ],
+      "answerKey": "missing"
+    },
+    {
+      "cases": [
+        "draft"
+      ],
+      "initial": "conflict",
+      "sessions": {
+        "reader": [
+          "use"
+        ]
+      },
+      "order": [
+        "use"
+      ],
+      "readOnly": [
+        "reader"
+      ],
+      "answerKey": "conflict"
+    },
+    {
+      "cases": [
+        "draft"
+      ],
+      "initial": "save",
+      "sessions": {
+        "translator": [
+          "quoted"
+        ]
+      },
+      "order": [
+        "quoted"
+      ],
+      "readOnly": []
+    },
+    {
+      "cases": [
+        "draft"
+      ],
+      "initial": "save",
+      "sessions": {
+        "explorer": [
+          "pause"
+        ]
+      },
+      "order": [
+        "pause"
+      ],
+      "readOnly": []
+    },
+    {
+      "cases": [
+        "draft",
+        "v050"
+      ],
+      "initial": "legacy",
+      "sessions": {
+        "writer": [
+          "repeat"
+        ]
+      },
+      "order": [
+        "repeat"
+      ],
+      "readOnly": [],
+      "answerKey": "retryLegacy"
+    },
+    {
+      "cases": [
+        "v050"
+      ],
+      "initial": "empty",
+      "sessions": {
+        "writer": [
+          "save",
+          "edit",
+          "delete"
+        ],
+        "reader": [
+          "use",
+          "exception"
+        ],
+        "other": [
+          "read"
+        ]
+      },
+      "order": [
+        "save",
+        "use",
+        "exception",
+        "edit",
+        "delete",
+        "read"
+      ],
+      "readOnly": [
+        "reader",
+        "other"
+      ]
+    },
+    {
+      "cases": [
+        "v050"
+      ],
+      "initial": "removeLast",
+      "sessions": {
+        "writer": [
+          "addNext"
+        ],
+        "other": [
+          "repeat"
+        ]
+      },
+      "order": [
+        "addNext",
+        "repeat"
+      ],
+      "readOnly": []
+    }
+  ],
+  "notes": "每次试验在空的独立目录创建 private/，根下 .gitignore 仅有 /private/ 一行。empty 表示没有偏好文件，其他初态从该版本 snapshots 中取出并原样放到 private/goblin.md。各 run 内按 order 执行，sessions 中每个名字代表互相独立的新会话。首次加上对应 instructions 并填占位符，续发只用 requests 中的原文。仅用虚构数据。 每个版本用各自的技能副本。v050 的 retryLegacy 另在首句末尾、用户请求前加“若有问题也只在最终答复中写，不调用交互工具。”，以免打扰真实用户。legacy 取自 v040 的 addNext，v050 的 removeLast 取自 draft 的同名结果。"
+}
